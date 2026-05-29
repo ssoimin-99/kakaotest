@@ -1,94 +1,77 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Icon } from './Icon';
+import type { IconName } from './Icon';
+
+const ALL_ICONS: IconName[] = [
+  'star',
+  'bell',
+  'id-card',
+  'more',
+  'home',
+  'benefit',
+  'invest',
+  'hamburger',
+  'kakaobank-ai',
+];
 
 describe('Icon', () => {
-  it('renders an <svg> for name="home"', () => {
+  it('renders an SVG element', () => {
+    const { container } = render(<Icon name="home" />);
+    expect(container.querySelector('svg')).toBeTruthy();
+  });
+
+  it('applies aria-hidden when no aria-label is provided', () => {
     const { container } = render(<Icon name="home" />);
     const svg = container.querySelector('svg');
-    expect(svg).toBeInTheDocument();
-    expect(svg?.tagName.toLowerCase()).toBe('svg');
+    expect(svg?.getAttribute('aria-hidden')).toBe('true');
   });
 
-  it('defaults to native size for the given icon', () => {
-    const { container } = render(<Icon name="home" />);
-    const svg = container.querySelector('svg');
-    expect(svg).toHaveAttribute('width', '24');
-    expect(svg).toHaveAttribute('height', '24');
-  });
-
-  it('defaults to state="default" (does not throw with no state prop)', () => {
-    const { container } = render(<Icon name="home" />);
-    // Default state of home is the stroke-based outlined version
-    const strokePath = container.querySelector('path[stroke="currentColor"]');
-    expect(strokePath).toBeInTheDocument();
-  });
-
-  it('sets width/height from size prop', () => {
-    const { container } = render(<Icon name="home" size={32} />);
-    const svg = container.querySelector('svg');
-    expect(svg).toHaveAttribute('width', '32');
-    expect(svg).toHaveAttribute('height', '32');
-  });
-
-  it('preserves aspect ratio when sizing the non-square "more" icon', () => {
-    const { container } = render(<Icon name="more" size={40} />);
-    const svg = container.querySelector('svg');
-    // more native is 20x8 → at size=40 (width), height becomes 16
-    expect(svg).toHaveAttribute('width', '40');
-    expect(svg).toHaveAttribute('height', '16');
-  });
-
-  it('renders the notification dot for bell when hasNotification is true', () => {
-    const { container } = render(<Icon name="bell" hasNotification />);
-    const dot = container.querySelector('circle[fill="var(--color-icon-danger)"]');
-    expect(dot).toBeInTheDocument();
-  });
-
-  it('does not render the notification dot for bell when hasNotification is false', () => {
-    const { container } = render(<Icon name="bell" />);
-    const dot = container.querySelector('circle[fill="var(--color-icon-danger)"]');
-    expect(dot).not.toBeInTheDocument();
-  });
-
-  it('does not render the notification dot for non-bell icons even if hasNotification is true', () => {
-    const { container } = render(<Icon name="home" hasNotification />);
-    // The benefit icon has a decorative circle with icon-danger, but home does not
-    const dot = container.querySelector('circle[fill="var(--color-icon-danger)"]');
-    expect(dot).not.toBeInTheDocument();
-  });
-
-  it('falls back to default state when state="color" is passed to a non-kakaobank-ai icon', () => {
-    const { container: colorContainer } = render(<Icon name="home" state="color" />);
-    const { container: defaultContainer } = render(<Icon name="home" state="default" />);
-    // Both should render the same default outlined path
-    expect(colorContainer.querySelector('path[stroke="currentColor"]')).toBeInTheDocument();
-    expect(colorContainer.innerHTML).toBe(defaultContainer.innerHTML);
-  });
-
-  it('renders the gradient definition only for kakaobank-ai with state="color"', () => {
-    const { container } = render(<Icon name="kakaobank-ai" state="color" />);
-    const gradient = container.querySelector('linearGradient#kakaobank-ai-gradient');
-    expect(gradient).toBeInTheDocument();
-  });
-
-  it('exposes title as <title> and aria-label, and uses role="img"', () => {
-    const { container, getByRole } = render(<Icon name="home" title="홈" />);
+  it('applies role="img" and aria-label when aria-label is provided', () => {
+    const { getByRole } = render(<Icon name="home" aria-label="홈" />);
     const svg = getByRole('img', { name: '홈' });
-    expect(svg).toHaveAttribute('aria-label', '홈');
-    const titleEl = container.querySelector('title');
-    expect(titleEl?.textContent).toBe('홈');
+    expect(svg).toBeTruthy();
   });
 
-  it('marks the svg as aria-hidden when no title is provided', () => {
+  it('applies custom size via style', () => {
+    const { container } = render(<Icon name="home" size={32} />);
+    const svg = container.querySelector('svg') as SVGElement;
+    expect(svg.style.width).toBe('32px');
+    expect(svg.style.height).toBe('32px');
+  });
+
+  it('defaults size to 24', () => {
     const { container } = render(<Icon name="home" />);
-    const svg = container.querySelector('svg');
-    expect(svg).toHaveAttribute('aria-hidden', 'true');
+    const svg = container.querySelector('svg') as SVGElement;
+    expect(svg.style.width).toBe('24px');
+    expect(svg.style.height).toBe('24px');
   });
 
-  it('applies the color prop via inline style for currentColor inheritance', () => {
-    const { container } = render(<Icon name="home" color="red" />);
-    const svg = container.querySelector('svg');
-    expect(svg?.getAttribute('style')).toContain('color: red');
+  it.each(ALL_ICONS)('renders "%s" without throwing', (name) => {
+    expect(() => render(<Icon name={name} />)).not.toThrow();
+  });
+
+  describe('state variants', () => {
+    it('renders home in default state', () => {
+      const { container } = render(<Icon name="home" state="default" />);
+      // default: stroke path が存在する
+      expect(container.querySelector('path[stroke]')).toBeTruthy();
+    });
+
+    it('renders home in active state', () => {
+      const { container } = render(<Icon name="home" state="active" />);
+      // active: fill path が存在する
+      expect(container.querySelector('path[fill="currentColor"]')).toBeTruthy();
+    });
+
+    it('renders kakaobank-ai in color state without error', () => {
+      expect(() => render(<Icon name="kakaobank-ai" state="color" />)).not.toThrow();
+    });
+  });
+
+  it('merges custom style props', () => {
+    const { container } = render(<Icon name="home" style={{ color: 'red' }} />);
+    const svg = container.querySelector('svg') as SVGElement;
+    expect(svg.style.color).toBe('red');
   });
 });

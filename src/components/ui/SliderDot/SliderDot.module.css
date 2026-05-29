@@ -1,0 +1,13 @@
+.dot {
+  display: inline-block;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.active {
+  background: var(--color-text-primary);
+}
+
+.inactive {
+  background: var(--color-icon-border);
+}

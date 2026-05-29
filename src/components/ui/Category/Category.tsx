@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
-import { Icon, type IconName } from '../Icon';
+import { Icon } from '../Icon';
+import type { IconName } from '../Icon';
 import styles from './Category.module.css';
 
 export interface CategoryItemProps extends ButtonHTMLAttributes<HTMLButtonElement> {

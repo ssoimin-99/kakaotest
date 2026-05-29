@@ -1,24 +1,29 @@
 import type { HTMLAttributes } from 'react';
+import styles from './SliderDot.module.css';
 
-export interface SliderDotProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'role'> {
-  state?: 'default' | 'active';
+export type SliderDotState = 'active' | 'default';
+
+export interface SliderDotProps extends HTMLAttributes<HTMLSpanElement> {
+  state?: SliderDotState;
+  /** Diameter of the dot in px. @default 5 */
   size?: number;
 }
 
-export function SliderDot({ state = 'default', size = 2.5, style, ...rest }: SliderDotProps) {
+export function SliderDot({
+  state = 'default',
+  size = 5,
+  style,
+  className,
+  ...rest
+}: SliderDotProps) {
   return (
     <span
-      aria-current={state === 'active' ? 'true' : undefined}
-      data-state={state}
-      style={{
-        display: 'inline-block',
-        width: size,
-        height: size,
-        borderRadius: 'var(--radius-full)',
-        backgroundColor:
-          state === 'active' ? 'var(--color-icon-secondary)' : 'var(--color-text-disabled)',
-        ...style,
-      }}
+      role="presentation"
+      aria-hidden="true"
+      className={[styles.dot, state === 'active' ? styles.active : styles.inactive, className]
+        .filter(Boolean)
+        .join(' ')}
+      style={{ width: size, height: size, ...style }}
       {...rest}
     />
   );

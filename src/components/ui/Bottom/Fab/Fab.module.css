@@ -1,25 +1,15 @@
 .fab {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 64px;
   height: 64px;
-  padding: 0;
-  border: none;
   border-radius: var(--radius-pill);
-  background: var(--color-bg-overlay-30);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  color: var(--color-icon-primary);
+  background: var(--color-bg-primary);
+  border: 0;
   cursor: pointer;
-}
-
-.iconWrap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-drop);
 }
 
 .fab:focus-visible {

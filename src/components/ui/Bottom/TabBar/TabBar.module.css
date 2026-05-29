@@ -1,11 +1,11 @@
 .tabBar {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--radius-xs);
+  gap: var(--spacing-2);
   height: 64px;
-  padding: var(--radius-xs);
+  padding: var(--spacing-2);
+  background: var(--color-bg-primary);
   border-radius: var(--radius-pill);
-  background: var(--color-bg-overlay-30);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  box-sizing: border-box;
+  flex-shrink: 0;
 }

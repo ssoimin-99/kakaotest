@@ -1,18 +1,17 @@
-.root {
-  position: relative;
+.container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   width: 100%;
-  /* ⚠️ 누락된 토큰: 21px (iOS 시스템 home indicator zone 높이) */
   height: 21px;
+  padding-bottom: var(--spacing-4);
+  box-sizing: border-box;
 }
 
-.pill {
-  position: absolute;
-  left: 50%;
-  bottom: var(--spacing-4);
-  transform: translateX(-50%);
-  /* ⚠️ 누락된 토큰: 139px × 5px (iOS 시스템 home indicator dimensions) */
+.bar {
   width: 139px;
   height: 5px;
-  background: var(--color-icon-primary);
+  background: var(--color-text-default);
   border-radius: var(--radius-full);
+  flex-shrink: 0;
 }

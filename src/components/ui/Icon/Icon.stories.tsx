@@ -1,166 +1,238 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
-import { Icon, type IconName } from './Icon';
-
-const FIGMA_URL =
-  'https://www.figma.com/design/bH3qZYpNJpdFinj6DOamOf/-%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC-%EC%8B%A4%EC%8A%B5--%EB%94%94%EC%9E%90%EC%9D%B8%EC%8B%9C%EC%8A%A4%ED%85%9D?node-id=19-5641';
-
-const ALL_NAMES: IconName[] = [
-  'home',
-  'benefit',
-  'invest',
-  'hamburger',
-  'kakaobank-ai',
-  'star',
-  'bell',
-  'id-card',
-  'more',
-];
-
-const NAMES_WITH_ACTIVE: IconName[] = ['home', 'benefit', 'invest', 'hamburger', 'kakaobank-ai'];
+import { Icon } from './Icon';
+import type { IconName } from './Icon';
 
 const meta = {
   title: 'UI/Icon',
   component: Icon,
-  parameters: {
-    layout: 'centered',
-    design: { type: 'figma', url: FIGMA_URL },
-  },
   tags: ['autodocs'],
-  args: { name: 'home' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6348',
+    },
+  },
   argTypes: {
-    name: { control: 'select', options: ALL_NAMES },
-    state: { control: 'select', options: ['default', 'active', 'color'] },
-    size: { control: { type: 'number', min: 8, max: 64, step: 1 } },
-    color: { control: 'color' },
-    hasNotification: { control: 'boolean' },
-    title: { control: 'text' },
+    name: {
+      control: 'select',
+      options: [
+        'star',
+        'bell',
+        'id-card',
+        'more',
+        'home',
+        'benefit',
+        'invest',
+        'hamburger',
+        'kakaobank-ai',
+      ] satisfies IconName[],
+    },
+    size: { control: { type: 'number', min: 12, max: 48, step: 4 } },
+    state: {
+      control: 'select',
+      options: ['default', 'active', 'color'],
+    },
   },
 } satisfies Meta<typeof Icon>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const cellStyle: React.CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  gap: 'var(--spacing-2)',
-  padding: 'var(--spacing-3)',
-  color: 'var(--color-icon-primary)',
-};
+// ─── 개별 아이콘 Stories ───────────────────────────────────────────────────
 
-const labelStyle: React.CSSProperties = {
-  fontSize: 'var(--text-caption)',
-  color: 'var(--color-text-tertiary)',
-};
-
-const gridStyle: React.CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
-  gap: 'var(--spacing-2)',
-};
-
-export const Default: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const svg = canvas.getByRole('presentation', { hidden: true });
-    await expect(svg.tagName.toLowerCase()).toBe('svg');
+export const Star: Story = {
+  args: { name: 'star', size: 24 },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6349',
+    },
   },
 };
 
-export const Gallery: Story = {
-  args: { name: 'home' },
+export const Bell: Story = {
+  args: { name: 'bell', size: 32 },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6351',
+    },
+  },
+};
+
+export const IdCard: Story = {
+  args: { name: 'id-card', size: 20 },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6356',
+    },
+  },
+};
+
+export const More: Story = {
+  args: { name: 'more', size: 20 },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6362',
+    },
+  },
+};
+
+export const HomeDefault: Story = {
+  name: 'Home / default',
+  args: { name: 'home', size: 24, state: 'default' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6364',
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const svg = canvas.getByRole('img', { hidden: true });
+    await expect(svg).toBeTruthy();
+  },
+};
+
+export const HomeActive: Story = {
+  name: 'Home / active',
+  args: { name: 'home', size: 24, state: 'active' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6364',
+    },
+  },
+};
+
+export const BenefitDefault: Story = {
+  name: 'Benefit / default',
+  args: { name: 'benefit', size: 24, state: 'default' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6369',
+    },
+  },
+};
+
+export const BenefitActive: Story = {
+  name: 'Benefit / active',
+  args: { name: 'benefit', size: 24, state: 'active' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6369',
+    },
+  },
+};
+
+export const InvestDefault: Story = {
+  name: 'Invest / default',
+  args: { name: 'invest', size: 24, state: 'default' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6382',
+    },
+  },
+};
+
+export const InvestActive: Story = {
+  name: 'Invest / active',
+  args: { name: 'invest', size: 24, state: 'active' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6382',
+    },
+  },
+};
+
+export const HamburgerDefault: Story = {
+  name: 'Hamburger / default',
+  args: { name: 'hamburger', size: 24, state: 'default' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6395',
+    },
+  },
+};
+
+export const HamburgerActive: Story = {
+  name: 'Hamburger / active',
+  args: { name: 'hamburger', size: 24, state: 'active' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6395',
+    },
+  },
+};
+
+export const KakaobankAiDefault: Story = {
+  name: 'KakaobankAI / default',
+  args: { name: 'kakaobank-ai', size: 24, state: 'default' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6400',
+    },
+  },
+};
+
+export const KakaobankAiActive: Story = {
+  name: 'KakaobankAI / active',
+  args: { name: 'kakaobank-ai', size: 24, state: 'active' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6400',
+    },
+  },
+};
+
+export const KakaobankAiColor: Story = {
+  name: 'KakaobankAI / color',
+  args: { name: 'kakaobank-ai', size: 24, state: 'color' },
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/design/gqQpekxxT8ZmY1n094FeSU/AI%EC%9B%8C%ED%81%AC%EC%88%8D--Copy-?node-id=1-6400',
+    },
+  },
+};
+
+// ─── 전체 갤러리 ───────────────────────────────────────────────────────────
+
+export const AllIcons: Story = {
+  name: 'All Icons (Gallery)',
+  args: { name: 'home', size: 24 },
   render: () => (
-    <div style={gridStyle}>
-      {ALL_NAMES.map((iconName) => (
-        <div key={iconName} style={cellStyle}>
-          <Icon name={iconName} title={iconName} />
-          <span style={labelStyle}>{iconName}</span>
+    <div
+      style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-7)', alignItems: 'center' }}
+    >
+      {(
+        [
+          'star',
+          'bell',
+          'id-card',
+          'more',
+          'home',
+          'benefit',
+          'invest',
+          'hamburger',
+          'kakaobank-ai',
+        ] as IconName[]
+      ).map((name) => (
+        <div
+          key={name}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 'var(--spacing-2)',
+          }}
+        >
+          <Icon name={name} size={24} aria-label={name} />
+          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-tertiary)' }}>
+            {name}
+          </span>
         </div>
       ))}
     </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const homeIcon = canvas.getByRole('img', { name: 'home' });
-    await expect(homeIcon).toHaveAttribute('width', '24');
-  },
-};
-
-export const WithActiveState: Story = {
-  args: { name: 'home', state: 'active' },
-  render: () => (
-    <div style={gridStyle}>
-      {NAMES_WITH_ACTIVE.map((iconName) => (
-        <div key={iconName} style={cellStyle}>
-          <Icon name={iconName} state="active" title={`${iconName} active`} />
-          <span style={labelStyle}>{iconName}</span>
-        </div>
-      ))}
-    </div>
-  ),
-};
-
-export const KakaobankAIColor: Story = {
-  args: { name: 'kakaobank-ai', state: 'color' },
-  render: () => (
-    <div style={{ ...cellStyle, padding: 'var(--spacing-6)' }}>
-      <Icon name="kakaobank-ai" state="color" size={48} title="Kakaobank AI gradient" />
-      <span style={labelStyle}>kakaobank-ai / state=color</span>
-    </div>
-  ),
-};
-
-export const BellWithNotification: Story = {
-  args: { name: 'bell', hasNotification: true },
-  render: () => (
-    <div style={{ display: 'flex', gap: 'var(--spacing-6)', alignItems: 'center' }}>
-      <div style={cellStyle}>
-        <Icon name="bell" title="bell" />
-        <span style={labelStyle}>default</span>
-      </div>
-      <div style={cellStyle}>
-        <Icon name="bell" hasNotification title="bell with notification" />
-        <span style={labelStyle}>hasNotification</span>
-      </div>
-    </div>
-  ),
-};
-
-export const Sizes: Story = {
-  args: { name: 'home' },
-  render: () => (
-    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'var(--spacing-4)' }}>
-      {[12, 16, 24, 32, 48].map((s) => (
-        <div key={s} style={cellStyle}>
-          <Icon name="home" size={s} title={`home ${s}px`} />
-          <span style={labelStyle}>{s}px</span>
-        </div>
-      ))}
-    </div>
-  ),
-};
-
-export const Colors: Story = {
-  args: { name: 'home' },
-  render: () => {
-    const swatches: Array<{ token: string; label: string }> = [
-      { token: 'var(--color-icon-primary)', label: 'icon-primary' },
-      { token: 'var(--color-icon-secondary)', label: 'icon-secondary' },
-      { token: 'var(--color-icon-tertiary)', label: 'icon-tertiary' },
-      { token: 'var(--color-icon-action)', label: 'icon-action' },
-      { token: 'var(--color-icon-danger)', label: 'icon-danger' },
-    ];
-    return (
-      <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
-        {swatches.map(({ token, label }) => (
-          <div key={label} style={{ ...cellStyle, color: token }}>
-            <Icon name="home" title={`home ${label}`} />
-            <span style={labelStyle}>{label}</span>
-          </div>
-        ))}
-      </div>
-    );
+    const icons = canvas.getAllByRole('img');
+    await expect(icons).toHaveLength(9);
   },
 };

@@ -1,34 +1,26 @@
 import type { HTMLAttributes } from 'react';
 import styles from './BannerImage.module.css';
 
-const BANNER_IMAGE_SRC = '/images/showcase/banner-search.png';
-
-export interface BannerImageProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
-  /**
-   * Accessible alt text for the underlying `<img>`. The illustration is
-   * decorative by default, so the empty string is used unless overridden.
-   * @default ''
-   */
+export interface BannerImageProps extends HTMLAttributes<HTMLDivElement> {
+  /** Image src. Defaults to the tax filing illustration. */
+  src?: string;
+  /** Alt text for the image. */
   alt?: string;
-  /** Additional className applied to the root element. */
-  className?: string;
 }
 
 /**
- * Fixed decorative illustration used inside `Banner` (Figma node 172:695).
- * Renders the exported search/card illustration at a fixed 98 × 55 footprint
- * with a 16px corner radius.
+ * BannerImage — illustration area shown in the right side of a Banner card.
+ * Figma node: 172:695
  */
-export function BannerImage({ alt = '', className, ...rest }: BannerImageProps) {
+export function BannerImage({
+  src = '/images/home/banner-tax.png',
+  alt = '',
+  className,
+  ...rest
+}: BannerImageProps) {
   return (
     <div className={[styles.bannerImage, className].filter(Boolean).join(' ')} {...rest}>
-      <img
-        src={BANNER_IMAGE_SRC}
-        alt={alt}
-        className={styles.img}
-        loading="lazy"
-        decoding="async"
-      />
+      <img src={src} alt={alt} className={styles.img} />
     </div>
   );
 }

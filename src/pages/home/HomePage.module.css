@@ -71,6 +71,14 @@
   background: var(--color-interactive-positive);
 }
 
+.cardSmDanger {
+  background: var(--color-interactive-danger);
+}
+
+.cardSmWarning {
+  background: var(--color-interactive-warning);
+}
+
 .bottomDock {
   position: fixed;
   bottom: 0;

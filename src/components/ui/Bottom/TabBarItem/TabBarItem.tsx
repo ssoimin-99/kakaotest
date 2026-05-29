@@ -1,39 +1,37 @@
 import type { ButtonHTMLAttributes } from 'react';
-import { Icon, type IconName } from '../../Icon';
+import { Icon } from '../../Icon';
+import type { IconName } from '../../Icon';
 import styles from './TabBarItem.module.css';
 
-export type TabBarItemState = 'default' | 'active';
-
-export interface TabBarItemProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+export interface TabBarItemProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon: IconName;
   label: string;
-  state?: TabBarItemState;
+  active?: boolean;
   hasNotification?: boolean;
 }
 
+/**
+ * TabBarItem — individual tab in the bottom navigation bar.
+ * Active state uses a pill background; default is transparent.
+ */
 export function TabBarItem({
   icon,
   label,
-  state = 'default',
-  hasNotification = false,
+  active = false,
   type = 'button',
   className,
   ...rest
 }: TabBarItemProps) {
-  const isActive = state === 'active';
   return (
     <button
       type={type}
-      role="tab"
-      aria-selected={isActive}
-      data-state={state}
-      className={[styles.item, isActive && styles.active, className].filter(Boolean).join(' ')}
+      aria-current={active ? 'page' : undefined}
+      className={[styles.item, active ? styles.active : styles.inactive, className]
+        .filter(Boolean)
+        .join(' ')}
       {...rest}
     >
-      <span className={styles.iconWrap}>
-        <Icon name={icon} state={state} size={24} />
-        {hasNotification && <span className={styles.dot} aria-hidden="true" />}
-      </span>
+      <Icon name={icon} size={24} state={active ? 'active' : 'default'} />
       <span className={styles.label}>{label}</span>
     </button>
   );

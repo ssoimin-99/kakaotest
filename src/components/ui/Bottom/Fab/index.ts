@@ -1,2 +1,2 @@
 export { Fab } from './Fab';
-export type { FabProps, FabState } from './Fab';
+export type { FabProps } from './Fab';

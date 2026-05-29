@@ -2,38 +2,26 @@ import type { HTMLAttributes } from 'react';
 import { Icon } from '../Icon';
 import styles from './TopNav.module.css';
 
-export interface TopNavProps extends HTMLAttributes<HTMLElement> {
+export interface TopNavProps extends HTMLAttributes<HTMLDivElement> {
+  /** Nickname / greeting text displayed on the left. */
   title: string;
+  /** When true, renders the red notification dot on the bell icon. @default false */
   hasNotification?: boolean;
-  onBellClick?: () => void;
-  bellLabel?: string;
 }
 
-export function TopNav({
-  title,
-  hasNotification = false,
-  onBellClick,
-  bellLabel = '알림',
-  className,
-  ...rest
-}: TopNavProps) {
+/**
+ * TopNav — top navigation bar with a title on the left and a bell icon on the right.
+ * Figma node: 19:5725
+ */
+export function TopNav({ title, hasNotification = false, className, ...rest }: TopNavProps) {
   return (
-    <header
-      role="banner"
-      className={[styles.topNav, className].filter(Boolean).join(' ')}
-      {...rest}
-    >
-      <div className={styles.title}>
-        <h1 className={styles.titleText}>{title}</h1>
+    <div className={[styles.topNav, className].filter(Boolean).join(' ')} {...rest}>
+      <div className={styles.titleArea}>
+        <p className={styles.title}>{title}</p>
       </div>
-      <button
-        type="button"
-        className={styles.iconButton}
-        onClick={onBellClick}
-        aria-label={bellLabel}
-      >
-        <Icon name="bell" size={32} hasNotification={hasNotification} />
+      <button type="button" className={styles.iconButton} aria-label="알림">
+        <Icon name="bell" size={32} state={hasNotification ? 'active' : 'default'} />
       </button>
-    </header>
+    </div>
   );
 }
